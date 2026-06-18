@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Heritage & Social Inquiry Portfolio</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 8rem 2rem 4rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Group Dashboard Grid */
+        .grid-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .case-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            background-color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 500;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Featured Deep Dive Section (Your Case Study) */
+        .featured-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .badge {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .featured-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 900px) {
+            .featured-layout {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .featured-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .data-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .data-box h4 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        /* Responsive Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>InquiryHub.</h1>
+        <ul>
+            <li><a href="#dashboard">All Case Studies</a></li>
+            <li><a href="#pakistan-deep-dive">Featured Focus</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Header -->
+    <header>
+        <span class="badge">Inquiry Project 2026</span>
+        <h2>Heritage & Social Inquiry Portfolio</h2>
+        <p>An academic evaluation exploring how historical systems, structural labor divisions, and inheritance patterns impact modern systemic inequalities across the globe.</p>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main>
+        
+        <!-- Dashboard Grid Section (Where your friends' studies go) -->
+        <section id="dashboard">
+            <h3 class="grid-title">Group Research Dashboard</h3>
+            <div class="dashboard-grid">
+                
+                <!-- Placeholder Card 1 (Friend 1) -->
+                <div class="case-card">
+                    <!-- Replace background-image URL or leave as placeholder -->
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600');">
+                        <!-- Image falls back gracefully -->
+                    </div>
+                    <div class="card-content">
+                        <span class="badge" style="background-color:rgba(168, 85, 247, 0.2); color:#c084fc;">Case Study 01</span>
+                        <h3>[Friend's Topic Title]</h3>
+                        <p>Paste a concise 2-3 sentence overview of your first group partner's case study data and historical thesis right here.</p>
+                        <a href="#" class="btn" style="background-color:#a855f7;">Explore Data</a>
+                    </div>
+                </div>
+
+                <!-- Placeholder Card 2 (Friend 2) -->
+                <div class="case-card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600');"></div>
+                    <div class="card-content">
+                        <span class="badge" style="background-color:rgba(34, 197, 94, 0.2); color:#4ade80;">Case Study 02</span>
+                        <h3>[Friend's Topic Title]</h3>
+                        <p>Paste a concise 2-3 sentence overview of your second group partner's case study data and historical thesis right here.</p>
+                        <a href="#" class="btn" style="background-color:#22c55e;">Explore Data</a>
+                    </div>
+                </div>
+
+                <!-- Placeholder Card 3 (Friend 3) -->
+                <div class="case-card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600');"></div>
+                    <div class="card-content">
+                        <span class="badge" style="background-color:rgba(234, 179, 8, 0.2); color:#fde047;">Case Study 03</span>
+                        <h3>[Friend's Topic Title]</h3>
+                        <p>Paste a concise 2-3 sentence overview of your third group partner's case study data and historical thesis right here.</p>
+                        <a href="#" class="btn" style="background-color:#eab308;">Explore Data</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Featured Section (Your Pakistan Case Study) -->
+        <section id="pakistan-deep-dive" class="featured-section">
+            <div class="featured-layout">
+                <div class="featured-text">
+                    <span class="badge">Featured Case Study</span>
+                    <h3>Pakistan: The Mutation of Slavery into Caste Hierarchy</h3>
+                    <p>Modern systemic bias and colorism in Pakistan are deeply tied to historical structures: the Indian Ocean slave trade and feudal caste systems (<em>biraderis</em>). When these systems intersected, they formed an enduring societal bias linking dark skin tones and lower ancestral lineages directly to forced manual labor.</p>
+                    
+                    <p>Following historical abolition, freed individuals were systematically excluded from integration into high-status groups, pushed instead into the lowest occupational classes—mirroring historical frameworks outlined in the <em>LWW_2026_Heritage_and_Social_Inquiry_Workbook_Year8-12.pdf</em>.</p>
+                </div>
+
+                <!-- Data Panel With Visual Graph Strategy Image Box -->
+                <div class="data-box">
+                    <h4>Socioeconomic Disparities (Secondary Data)</h4>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        Visual depiction of marginalized Afro-Pakistani (Sheedi) community metrics vs. national baseline metrics.
+                    </p>
+                    
+                    <!-- GRAPH CONTAINER PLACEHOLDER -->
+                    <div style="background: #0f172a; border: 1px dashed var(--accent); border-radius: 8px; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 1.5rem; margin-bottom: 0.5rem;">📊</span>
+                        <p style="font-size: 0.9rem; font-weight: 600;">Google Sheets Graph Container</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); max-width: 200px;">
+                            Link your Google Sheet graph or insert an image export of your chart directly here.
+                        </p>
+                    </div>
+
+                    <a href="https://docs.google.com/document/d/1rk_OZlXcSL5vbMUD-azZnsTV_C2eC9igGXr7pcaNdeE/edit?tab=t.0" target="_blank" class="btn" style="width: 100%; text-align: center;">View Working Document</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Social Inquiry Group Portfolio. Built using curriculum directives from LWW_2026_Heritage_and_Social_Inquiry_Workbook_Year8-12.pdf.</p>
+    </footer>
+
+</body>
+</html>
